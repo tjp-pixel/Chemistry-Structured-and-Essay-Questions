@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Assignment Worksheet — Question 1</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6; color: #1a1a2e; background: #f0f4f8;
+      min-height: 100vh; padding: 1rem;
+    }
+    .container {
+      max-width: 800px; margin: 0 auto; background: #ffffff;
+      border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .student-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #fff; padding: 1.25rem; position: sticky; top: 0;
+      z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .student-header h2 {
+      font-size: 1.1rem; margin-bottom: 0.75rem;
+      font-weight: 600; letter-spacing: 0.3px;
+    }
+    .student-fields { display: flex; flex-direction: column; gap: 0.75rem; }
+    .field-group { display: flex; flex-direction: column; gap: 0.25rem; }
+    .field-group label { font-size: 0.85rem; font-weight: 500; opacity: 0.9; }
+    .field-group input {
+      padding: 0.6rem 0.75rem; border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 8px; background: rgba(255,255,255,0.1);
+      color: #fff; font-size: 1rem; min-height: 44px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .field-group input::placeholder { color: rgba(255,255,255,0.5); }
+    .field-group input:focus {
+      outline: none; border-color: #00d4aa;
+      background: rgba(255,255,255,0.15);
+    }
+    @media (min-width: 600px) {
+      .student-fields { flex-direction: row; gap: 1rem; }
+      .field-group { flex: 1; }
+    }
+    .content { padding: 1.25rem; }
+    .section-header {
+      font-size: 1.25rem; font-weight: 700; color: #1a1a2e;
+      margin-bottom: 1rem; padding-bottom: 0.5rem;
+      border-bottom: 3px solid #00d4aa;
+    }
+    .context {
+      background: #e8f4f8; border-left: 4px solid #00d4aa;
+      padding: 0.875rem 1rem; border-radius: 0 8px 8px 0;
+      margin-bottom: 1.25rem; font-size: 0.95rem; color: #16213e;
+    }
+    .data-table {
+      width: 100%; max-width: 500px; margin: 0 auto 1.5rem;
+      border-collapse: collapse; font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px;
+      overflow: hidden;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid #333; padding: 0.6rem 1rem;
+      text-align: center;
+    }
+    .data-table th {
+      background: #f5f5f5; font-weight: 600;
+    }
+    .data-table td {
+      background: #fff;
+    }
+    .data-table .dual {
+      font-size: 0.85rem; line-height: 1.4;
+    }
+    .data-table .dual .bm { font-style: italic; color: #555; }
+    .table-caption {
+      text-align: center; font-size: 0.875rem;
+      color: #555; margin-bottom: 1.5rem; font-style: italic;
+    }
+    .question-card {
+      background: #fafbfc; border: 1px solid #e1e4e8;
+      border-radius: 10px; padding: 1rem; margin-bottom: 1rem;
+    }
+    .question-label {
+      font-weight: 600; font-size: 0.95rem; color: #1a1a2e;
+      margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .mark-badge {
+      background: #00d4aa; color: #fff; font-size: 0.7rem;
+      font-weight: 700; padding: 0.15rem 0.5rem;
+      border-radius: 12px; white-space: nowrap;
+    }
+    textarea {
+      width: 100%; min-height: 80px; padding: 0.75rem;
+      border: 2px solid #d0d7de; border-radius: 8px;
+      font-size: 1rem; font-family: inherit; line-height: 1.5;
+      resize: vertical; background: #fff;
+    }
+    textarea:focus {
+      outline: none; border-color: #00d4aa;
+      box-shadow: 0 0 0 3px rgba(0,212,170,0.15);
+    }
+    .char-counter {
+      text-align: right; font-size: 0.8rem;
+      color: #6a737d; margin-top: 0.35rem; font-weight: 500;
+    }
+    .char-counter.warning { color: #ff9500; }
+    .char-counter.danger { color: #ff3b30; }
+    .actions {
+      display: flex; flex-direction: column; gap: 0.75rem;
+      margin-top: 1.5rem; padding-top: 1rem;
+      border-top: 2px solid #e1e4e8;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.5rem; padding: 0.875rem 1.5rem;
+      font-size: 1rem; font-weight: 600; border: none;
+      border-radius: 10px; cursor: pointer;
+      min-height: 48px; min-width: 44px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+      color: #fff; box-shadow: 0 4px 12px rgba(0,212,170,0.3);
+    }
+    .btn-secondary {
+      background: #f0f4f8; color: #1a1a2e;
+      border: 2px solid #d0d7de;
+    }
+    @media (min-width: 600px) {
+      .actions { flex-direction: row; justify-content: center; }
+      .btn { min-width: 220px; }
+    }
+    .footer {
+      text-align: center; padding: 1rem;
+      font-size: 0.8rem; color: #8b949e;
+      border-top: 1px solid #e1e4e8;
+    }
+    .save-indicator {
+      position: fixed; bottom: 1rem; right: 1rem;
+      background: #1a1a2e; color: #00d4aa;
+      padding: 0.5rem 1rem; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 500;
+      opacity: 0; transition: opacity 0.3s;
+      pointer-events: none; z-index: 200;
+    }
+    .save-indicator.visible { opacity: 1; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0; font-size: 12pt; }
+      .container { box-shadow: none; border-radius: 0; max-width: 100%; }
+      .student-header {
+        background: #fff !important; color: #000 !important;
+        position: static; box-shadow: none;
+        border-bottom: 2px solid #000; padding: 0.75rem 0;
+      }
+      .student-header h2 { color: #000 !important; }
+      .field-group input {
+        background: #fff !important; color: #000 !important;
+        border: 1px solid #000 !important;
+      }
+      .field-group label { color: #000 !important; }
+      .actions, .btn, .char-counter, .save-indicator, .footer { display: none !important; }
+      .question-card {
+        background: #fff !important; border: 1px solid #000;
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      .context { background: #fff !important; border-left: 3px solid #000; }
+      .section-header { border-bottom: 2px solid #000; color: #000 !important; }
+      textarea {
+        border: 1px solid #000 !important; background: #fff !important;
+        color: #000 !important; resize: none; overflow: visible;
+        min-height: auto; height: auto;
+      }
+      .data-table th, .data-table td {
+        border: 1px solid #000 !important;
+      }
+      .data-table th {
+        background: #fff !important;
+      }
+      .mark-badge {
+        background: #fff !important; color: #000 !important;
+        border: 1px solid #000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="student-header">
+      <h2>Student Details</h2>
+      <div class="student-fields">
+        <div class="field-group">
+          <label for="studentName">Full Name *</label>
+          <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required autocomplete="name">
+        </div>
+        <div class="field-group">
+          <label for="studentEmail">Email Address *</label>
+          <input type="email" id="studentEmail" name="studentEmail" placeholder="Enter your email" required autocomplete="email">
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="section-header">Section A [60 marks]</div>
+      <div class="context">
+        <strong>1.</strong> Table 1 shows the number of protons and the number of neutrons in three sodium isotopes, which are Sodium-22, Sodium-23, and Sodium-24.
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>
+              <div class="dual">
+                <div>Isotop</div>
+                <div class="bm">Isotope</div>
+              </div>
+            </th>
+            <th>
+              <div class="dual">
+                <div>Bilangan proton</div>
+                <div class="bm">Number of proton</div>
+              </div>
+            </th>
+            <th>
+              <div class="dual">
+                <div>Bilangan neutron</div>
+                <div class="bm">Number of neutron</div>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="dual">
+                <div>Natrium-22</div>
+                <div class="bm">Sodium-22</div>
+              </div>
+            </td>
+            <td>11</td>
+            <td>11</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="dual">
+                <div>Natrium-23</div>
+                <div class="bm">Sodium-23</div>
+              </div>
+            </td>
+            <td>11</td>
+            <td>12</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="dual">
+                <div>Natrium-24</div>
+                <div class="bm">Sodium-24</div>
+              </div>
+            </td>
+            <td>11</td>
+            <td>13</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-caption">Jadual 1 / Table 1</div>
+
+      <div class="question-card">
+        <div class="question-label">
+          (a) State the meaning of isotope.
+          <span class="mark-badge">[1 mark]</span>
+        </div>
+        <textarea id="q1a" name="q1a" maxlength="100" required placeholder="Type your answer here..."></textarea>
+        <div class="char-counter" id="counter-q1a">0 / 100 characters used</div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-label">
+          (b) State three subatomic particles.
+          <span class="mark-badge">[1 mark]</span>
+        </div>
+        <textarea id="q1b" name="q1b" maxlength="100" required placeholder="Type your answer here..."></textarea>
+        <div class="char-counter" id="counter-q1b">0 / 100 characters used</div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-label">
+          (c) Write the electron arrangement of a Sodium-22 atom.
+          <span class="mark-badge">[1 mark]</span>
+        </div>
+        <textarea id="q1c" name="q1c" maxlength="100" required placeholder="Type your answer here..."></textarea>
+        <div class="char-counter" id="counter-q1c">0 / 100 characters used</div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-label">
+          (d) Write the standard representation of an atom for the isotope Sodium-23 in <sup>A</sup><sub>Z</sub>X form.
+          <span class="mark-badge">[1 mark]</span>
+        </div>
+        <textarea id="q1d" name="q1d" maxlength="100" required placeholder="Type your answer here..."></textarea>
+        <div class="char-counter" id="counter-q1d">0 / 100 characters used</div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-label">
+          (e) State one of the uses of Sodium-24.
+          <span class="mark-badge">[1 mark]</span>
+        </div>
+        <textarea id="q1e" name="q1e" maxlength="100" required placeholder="Type your answer here..."></textarea>
+        <div class="char-counter" id="counter-q1e">0 / 100 characters used</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset Worksheet</button>
+        <button type="button" class="btn btn-primary" onclick="submitAndPrint()">Submit & Print Assignment</button>
+      </div>
+    </div>
+    <div class="footer">
+      Interactive Digital Worksheet &mdash; Auto-saves your progress locally
+    </div>
+  </div>
+  <div class="save-indicator" id="saveIndicator">Saved</div>
+
+  <script>
+    const STORAGE_KEY = 'worksheet_q1_state';
+    const QUESTION_IDS = ['q1a', 'q1b', 'q1c', 'q1d', 'q1e'];
+    const SAVE_DEBOUNCE_MS = 400;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showSaveIndicator();
+      } catch (e) {}
+    }
+
+    function showSaveIndicator() {
+      const el = document.getElementById('saveIndicator');
+      el.classList.add('visible');
+      setTimeout(() => el.classList.remove('visible'), 1200);
+    }
+
+    function updateCounter(textareaId) {
+      const textarea = document.getElementById(textareaId);
+      const counter = document.getElementById('counter-' + textareaId);
+      const max = parseInt(textarea.getAttribute('maxlength'), 10);
+      const current = textarea.value.length;
+      const remaining = max - current;
+      counter.textContent = current + ' / ' + max + ' characters used';
+      counter.classList.remove('warning', 'danger');
+      if (remaining <= 10 && remaining > 0) {
+        counter.classList.add('warning');
+      } else if (remaining === 0) {
+        counter.classList.add('danger');
+      }
+    }
+
+    let saveTimeout;
+    function persist() {
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        const state = {
+          name: document.getElementById('studentName').value,
+          email: document.getElementById('studentEmail').value,
+          answers: {}
+        };
+        QUESTION_IDS.forEach(id => {
+          state.answers[id] = document.getElementById(id).value;
+        });
+        saveState(state);
+      }, SAVE_DEBOUNCE_MS);
+    }
+
+    function restoreState() {
+      const state = loadState();
+      if (!state) return;
+      if (state.name) document.getElementById('studentName').value = state.name;
+      if (state.email) document.getElementById('studentEmail').value = state.email;
+      QUESTION_IDS.forEach(id => {
+        const textarea = document.getElementById(id);
+        if (state.answers && state.answers[id] !== undefined) {
+          textarea.value = state.answers[id];
+          updateCounter(id);
+        }
+      });
+    }
+
+    function validateForm() {
+      const name = document.getElementById('studentName');
+      const email = document.getElementById('studentEmail');
+      if (!name.value.trim()) {
+        name.focus();
+        alert('Please enter your full name before submitting.');
+        return false;
+      }
+      if (!email.value.trim() || !email.checkValidity()) {
+        email.focus();
+        alert('Please enter a valid email address before submitting.');
+        return false;
+      }
+      for (const id of QUESTION_IDS) {
+        const textarea = document.getElementById(id);
+        if (!textarea.value.trim()) {
+          textarea.focus();
+          alert('Please answer all questions before submitting. Question (' + id.replace('q1','') + ') is empty.');
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function submitAndPrint() {
+      if (!validateForm()) return;
+      alert(
+        "Print Instructions\n\n" +
+        "Your assignment is ready to print.\n\n" +
+        "1. In the print dialog, choose 'Save as PDF' as the destination.\n" +
+        "2. Save the PDF file to your device.\n" +
+        "3. Once downloaded, email this PDF file to your instructor.\n\n" +
+        "Click OK to open the print dialog."
+      );
+      setTimeout(() => {
+        window.print();
+      }, 300);
+    }
+
+    function resetForm() {
+      if (!confirm('Are you sure you want to clear all your answers? This cannot be undone.')) return;
+      document.getElementById('studentName').value = '';
+      document.getElementById('studentEmail').value = '';
+      QUESTION_IDS.forEach(id => {
+        document.getElementById(id).value = '';
+        updateCounter(id);
+      });
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      restoreState();
+      document.getElementById('studentName').addEventListener('input', persist);
+      document.getElementById('studentEmail').addEventListener('input', persist);
+      QUESTION_IDS.forEach(id => {
+        const textarea = document.getElementById(id);
+        textarea.addEventListener('input', () => {
+          updateCounter(id);
+          persist();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
